@@ -1,0 +1,541 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كل اللي بينا 💕</title>
+  <style>
+    :root {
+      --bg-pink: #ffeef4;
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --accent: #ff5c8d;
+      --accent-dark: #e03e70;
+      --text-main: #4a2334;
+      --text-soft: #8a566c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #fff5f8 0%, #ffdbe8 100%);
+      color: var(--text-main);
+      overflow-x: hidden;
+      padding-bottom: 95px;
+    }
+
+    /* القلوب المتحركة في الخلفية */
+    .hearts-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      animation: floatUp linear forwards;
+      opacity: 0.85;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.8) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.25) rotate(20deg);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border-radius: 26px;
+      padding: 24px 20px;
+      box-shadow: 0 14px 35px rgba(224, 62, 112, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      text-align: center;
+      margin-bottom: 18px;
+      animation: fadeIn 0.45s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .avatar {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #ff9ebb;
+      margin: 0 auto 12px;
+      display: block;
+      background: #ffd1e1;
+    }
+
+    h1, h2 {
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+    }
+
+    p.subtitle {
+      color: var(--text-soft);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    input[type="password"], input[type="text"] {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 16px;
+      border: 2px solid #ffc2d6;
+      background: #fff;
+      font-size: 1rem;
+      text-align: center;
+      outline: none;
+      margin-bottom: 14px;
+      color: var(--text-main);
+    }
+
+    input:focus {
+      border-color: var(--accent);
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #ff75a0, var(--accent-dark));
+      color: #fff;
+      border: none;
+      border-radius: 16px;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(224, 62, 112, 0.25);
+      transition: transform 0.15s ease, opacity 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-secondary {
+      background: #ffe3ed;
+      color: var(--accent-dark);
+      box-shadow: none;
+    }
+
+    .error-msg {
+      color: #d62858;
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+      min-height: 20px;
+    }
+
+    .typewriter-box {
+      min-height: 110px;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      text-align: right;
+      white-space: pre-line;
+      margin-bottom: 18px;
+      color: var(--text-main);
+    }
+
+    /* عداد الوقت */
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    .time-box {
+      background: #fff0f5;
+      border-radius: 16px;
+      padding: 12px 6px;
+      border: 1px solid #ffc9dc;
+    }
+
+    .time-num {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      display: block;
+    }
+
+    .time-label {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+    }
+
+    .milestone {
+      background: #fff7fa;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      border: 1px solid #ffd6e5;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.92rem;
+    }
+
+    /* كروت الصور والفيديو */
+    .memory-card {
+      background: #fff;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(224, 62, 112, 0.12);
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .memory-card img,
+    .memory-card video {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      display: block;
+      background: #ffe4ee;
+    }
+
+    .memory-caption {
+      padding: 12px 14px;
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 14px;
+    }
+
+    /* مشغل صوتي سفلي */
+    .audio-bar {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 430px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid #ffc7da;
+      border-radius: 20px;
+      padding: 10px 14px;
+      box-shadow: 0 10px 28px rgba(74, 35, 52, 0.16);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 10;
+    }
+
+    .play-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .track-info {
+      flex: 1;
+      text-align: right;
+      overflow: hidden;
+    }
+
+    .track-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .track-sub {
+      font-size: 0.75rem;
+      color: var(--text-soft);
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-layer" id="heartsLayer"></div>
+
+  <div class="container">
+    <!-- 1. شاشة القفل -->
+    <section class="card" id="lockScreen">
+      <img
+        class="avatar"
+        src="109977.jpg"
+        alt="صورة"
+      />
+      <h1>جاهزة 😉</h1>
+      <p class="subtitle">كل اللي بينا هنا 😍</p>
+      <input type="password" id="passInput" placeholder="اكتب الباسورد (love)" />
+      <div class="error-msg" id="errorMsg"></div>
+      <button class="btn" style="width: 100%;" id="unlockBtn">Unlock 💕</button>
+    </section>
+
+    <!-- 2. شاشة الرسالة الأولى -->
+    <section class="card hidden" id="letterScreen">
+      <h2>ينور عيني</h2>
+      <div class="typewriter-box" id="letterText"></div>
+      <button class="btn" id="toCounterBtn">next 💕</button>
+    </section>
+
+    <!-- 3. شاشة العداد والمناسبات -->
+    <section class="card hidden" id="counterScreen">
+      <h2>بدايتنا</h2>
+      <p class="subtitle" id="startDateLabel">سوا من 2025-04-07</p>
+
+      <div class="counter-grid">
+        <div class="time-box">
+          <span class="time-num" id="days">0</span>
+          <span class="time-label">يوم</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="hours">0</span>
+          <span class="time-label">ساعة</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="minutes">0</span>
+          <span class="time-label">دقيقة</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="seconds">0</span>
+          <span class="time-label">ثانية</span>
+        </div>
+      </div>
+
+      <p class="subtitle" style="margin-bottom: 8px;">كل ثانية بتعدي وأنت في قلبي ❤️</p>
+
+      <div class="milestone">
+        <span>❤️ أول مرة أقولك بحبك</span>
+        <strong>7/4/2025</strong>
+      </div>
+      <div class="milestone">
+        <span>✨ أول خروجة لينا سوا</span>
+        <strong>7/5/2026</strong>
+      </div>
+
+      <div class="actions-row">
+        <button class="btn" id="toMemoriesBtn">الذكريات 📸</button>
+      </div>
+    </section>
+
+    <!-- 4. شاشة الذكريات والرسالة الختامية -->
+    <section class="hidden" id="memoriesScreen">
+      <!-- المكان الأول: الفيديو -->
+      <div class="memory-card">
+        <video src="video_1.mp4" controls autoplay loop muted playsinline></video>
+        <div class="memory-caption">ربنا يخليك ليا</div>
+      </div>
+
+      <!-- المكان الثاني: الصورة المرفوعة -->
+      <div class="memory-card">
+        <img src="109977.jpg" alt="ذكرى 2" />
+        <div class="memory-caption">معاك الدنيا أحلى كتير</div>
+      </div>
+
+      <div class="card">
+        <div class="actions-row" style="margin-top: 0;">
+          <button class="btn" id="openFinalMsgBtn">message ❤️</button>
+          <button class="btn btn-secondary" id="backToTopBtn">memories ↩️</button>
+        </div>
+
+        <div class="typewriter-box hidden" id="finalMessageBox" style="margin-top: 16px; margin-bottom: 0;"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- مشغل صوتي سفلي -->
+  <div class="audio-bar">
+    <button class="play-btn" id="playPauseBtn">▶</button>
+    <div class="track-info">
+      <div class="track-title" id="trackTitle">نور عيني 😍</div>
+      <div class="track-sub">اضغط للتشغيل أو الإيقاف</div>
+    </div>
+    <!-- ضع رابط ملف MP3 هنا لتشغيل أغنية حقيقية -->
+    <audio id="bgAudio" loop preload="none"></audio>
+  </div>
+
+  <script>
+    // ====== إعدادات سهلة التعديل ======
+    const CONFIG = {
+      password: "love",
+      startDate: "2025-04-07T00:00:00",
+      introText:
+        "حسيت انك زعلانه قولت اعملت حاجه تفرحك بنفسي وتكون كريتيف بحبك اوي يبنوتي ومليش غيرك يلوكتي وبجد انتي احلى حاجه حصلتلي فحياتي",
+      finalText:
+        "حسيت انك زعلانه قولت اعملت حاجه تفرحك بنفسي وتكون كريتيف بحبك اوي يبنوتي ومليش غيرك يلوكتي وبجد انتي احلى حاجه حصلتلي فحياتي",
+      audioUrl: "" // مثال: "song.mp3"
+    };
+
+    const heartsLayer = document.getElementById("heartsLayer");
+    const heartEmojis = ["❤️", "💕", "💖", "💗", "💓"];
+
+    function spawnHeart() {
+      const heart = document.createElement("div");
+      heart.className = "floating-heart";
+      heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (16 + Math.random() * 18) + "px";
+      const duration = 4 + Math.random() * 4;
+      heart.style.animationDuration = duration + "s";
+      heartsLayer.appendChild(heart);
+
+      setTimeout(() => heart.remove(), duration * 1000);
+    }
+
+    setInterval(spawnHeart, 650);
+
+    function burstHearts(count = 18) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(spawnHeart, i * 60);
+      }
+    }
+
+    function typeWriter(element, text, speed = 45) {
+      element.textContent = "";
+      let i = 0;
+      const timer = setInterval(() => {
+        element.textContent += text.charAt(i);
+        i++;
+        if (i >= text.length) clearInterval(timer);
+      }, speed);
+    }
+
+    // قفل الصفحة
+    const lockScreen = document.getElementById("lockScreen");
+    const letterScreen = document.getElementById("letterScreen");
+    const counterScreen = document.getElementById("counterScreen");
+    const memoriesScreen = document.getElementById("memoriesScreen");
+    const passInput = document.getElementById("passInput");
+    const errorMsg = document.getElementById("errorMsg");
+
+    document.getElementById("unlockBtn").addEventListener("click", () => {
+      const val = passInput.value.trim().toLowerCase();
+      if (val === CONFIG.password.toLowerCase()) {
+        errorMsg.textContent = "";
+        burstHearts(24);
+        lockScreen.classList.add("hidden");
+        letterScreen.classList.remove("hidden");
+        typeWriter(document.getElementById("letterText"), CONFIG.introText, 40);
+      } else {
+        errorMsg.textContent = "الباسورد غلط، جرب تاني 💕";
+      }
+    });
+
+    passInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") document.getElementById("unlockBtn").click();
+    });
+
+    // التنقل بين الأقسام
+    document.getElementById("toCounterBtn").addEventListener("click", () => {
+      burstHearts(12);
+      letterScreen.classList.add("hidden");
+      counterScreen.classList.remove("hidden");
+    });
+
+    document.getElementById("toMemoriesBtn").addEventListener("click", () => {
+      burstHearts(12);
+      counterScreen.classList.add("hidden");
+      memoriesScreen.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("backToTopBtn").addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("openFinalMsgBtn").addEventListener("click", () => {
+      burstHearts(20);
+      const box = document.getElementById("finalMessageBox");
+      box.classList.remove("hidden");
+      typeWriter(box, CONFIG.finalText, 45);
+    });
+
+    // عداد الوقت الحي
+    function updateCounter() {
+      const start = new Date(CONFIG.startDate).getTime();
+      const now = Date.now();
+      const diff = Math.max(0, now - start);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").textContent = days;
+      document.getElementById("hours").textContent = hours;
+      document.getElementById("minutes").textContent = minutes;
+      document.getElementById("seconds").textContent = seconds;
+    }
+
+    updateCounter();
+    setInterval(updateCounter, 1000);
+
+    // مشغل الصوت
+    const bgAudio = document.getElementById("bgAudio");
+    const playPauseBtn = document.getElementById("playPauseBtn");
+    let isPlaying = false;
+
+    if (CONFIG.audioUrl) {
+      bgAudio.src = CONFIG.audioUrl;
+    }
+
+    playPauseBtn.addEventListener("click", () => {
+      if (!CONFIG.audioUrl) {
+        alert("حط رابط ملف الصوت في CONFIG.audioUrl داخل الكود الأول 🎵");
+        return;
+      }
+      if (!isPlaying) {
+        bgAudio.play();
+        playPauseBtn.textContent = "❚❚";
+        isPlaying = true;
+      } else {
+        bgAudio.pause();
+        playPauseBtn.textContent = "▶";
+        isPlaying = false;
+      }
+    });
+  </script>
+</body>
+</html>
